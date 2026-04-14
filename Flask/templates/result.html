@@ -105,7 +105,7 @@
                     </thead>
                     <tbody>
                         {% for r in recommendation %}
-                        <tr class="result-row" style="animation-delay: {{ loop.index0 * 0.05 }}s">
+                        <tr class="result-row" data-delay="{{ '%.2fs'|format(loop.index0 * 0.05) }}">
                             <td class="td-rank">
                                 {% if loop.index == 1 %}
                                 <span class="rank-badge gold">🥇</span>
@@ -152,7 +152,7 @@
             <div id="cards-view" class="view-hidden">
                 <div class="rec-cards-grid">
                     {% for r in recommendation %}
-                    <div class="rec-card" style="animation-delay: {{ loop.index0 * 0.05 }}s">
+                    <div class="rec-card" data-delay="{{ '%.2fs'|format(loop.index0 * 0.05) }}">
                         <div class="rec-card-header">
                             <span class="rc-rank">
                                 {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}#{{ loop.index }}{% endif %}
@@ -201,7 +201,7 @@
                 <span class="brand-icon">🍽</span>
                 <span>Restaurant Recommendation System</span>
             </div>
-            <p>Powered by Vivek Shende</p>
+            <p>Powered by Poonam Mali</p>
         </div>
     </div>
 </footer>
@@ -240,6 +240,12 @@ function sortTable(col) {
     
     rows.forEach(r => tbody.appendChild(r));
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-delay]').forEach(el => {
+        el.style.setProperty('--delay', el.dataset.delay);
+    });
+});
 </script>
 </body>
 </html>
